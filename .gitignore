@@ -3,9 +3,10 @@
 .env.*
 !.env.example
 node_modules/
-dist/
 build/
 .next/
 .wrangler/
 coverage/
 *.log
+work/
+.sites-runtime/
