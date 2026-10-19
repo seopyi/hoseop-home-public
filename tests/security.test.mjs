@@ -17,7 +17,7 @@ function checkPolicy(response) {
 }
 
 test("public assets retain their content and correct MIME types with security headers", async () => {
-  for (const [path, type, content] of [["/", "text/html", "Flow Study"], ["/app.js", "text/javascript", "showModal"], ["/styles.css", "text/css", ".hero"], ["/favicon.svg", "image/svg+xml", "<svg"], ["/robots.txt", "text/plain", "User-agent:"]]) {
+  for (const [path, type, content] of [["/", "text/html", "Flow Study"], ["/app.js", "text/javascript", "updateClock"], ["/styles.css", "text/css", ".hero"], ["/favicon.svg", "image/svg+xml", "<svg"], ["/robots.txt", "text/plain", "User-agent:"]]) {
     const response = read(path);
     assert.equal(response.status, 200);
     assert.ok(response.headers.get("Content-Type").startsWith(type));

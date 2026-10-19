@@ -81,19 +81,19 @@ const HOME_HTML = String.raw`<!doctype html>
           <a class="card-action" href="https://aria.hoseop.dev/web" target="_blank" rel="noopener noreferrer"><span>아리아 열기<small>로그인 후 이용할 수 있어요</small></span><span class="action-circle"><svg class="icon"><use href="#arrow-up-right"/></svg></span><span class="sr-only"> (새 탭)</span></a>
         </article>
         <article class="project-card observatory-card">
-          <div class="card-top"><span class="project-number">02 / OBSERVATION</span><span class="project-badge">만들어가는 중</span></div>
+          <div class="card-top"><span class="project-number">02 / OBSERVATION</span><span class="project-badge"><span class="status-dot"></span>개인 서비스</span></div>
           <div class="project-art observatory-art" aria-hidden="true"><div class="radar"><span></span><span></span><span></span><i class="radar-point p-one"></i><i class="radar-point p-two"></i><i class="radar-point p-three"></i><div class="radar-cross"></div></div><span class="radar-label">SIGNALS, NOT NOISE.</span></div>
           <div class="card-body"><h3>My Website<span>개인 관측소</span></h3><p>기술과 시장, 세상의 변화를 모아<br>나만의 관점으로 관찰하는 공간.</p><div class="tags"><span>Research</span><span>Markets</span></div></div>
-          <button class="card-action" type="button" data-project="observatory"><span>프로젝트 살펴보기<small>프로젝트 소개</small></span><span class="action-circle"><svg class="icon"><use href="#arrow-up-right"/></svg></span></button>
+          <a class="card-action" href="https://my.hoseop.dev/" target="_blank" rel="noopener noreferrer"><span>My Website 열기<small>로그인 후 이용할 수 있어요</small></span><span class="action-circle"><svg class="icon"><use href="#arrow-up-right"/></svg></span><span class="sr-only"> (새 탭)</span></a>
         </article>
         <article class="project-card brain-card">
-          <div class="card-top"><span class="project-number">03 / LEARNING</span><span class="project-badge">웹 연결 준비 중</span></div>
+          <div class="card-top"><span class="project-number">03 / LEARNING</span><span class="project-badge"><span class="status-dot"></span>개인 서비스</span></div>
           <div class="project-art brain-art" aria-hidden="true"><div class="note-sheet back-sheet"></div><div class="note-sheet front-sheet"><span class="note-eyebrow">A NOTE TO MY FUTURE SELF</span><span class="note-title">오늘 배운 것이<br>내일의 연결로.</span><span class="note-line"></span><span class="note-line short"></span><span class="note-star">✳</span></div></div>
           <div class="card-body"><h3>Flow Study<span>학습실</span></h3><p>실제 코드의 흐름부터 영어와 일본어까지.<br>내 속도로 익히고 기록하는 학습실.</p><div class="tags"><span>Code</span><span>Languages</span></div></div>
-          <button class="card-action" type="button" data-project="study"><span>어떤 공부를 하나요?<small>학습 사이트 소개</small></span><span class="action-circle"><svg class="icon"><use href="#arrow-up-right"/></svg></span></button>
+          <a class="card-action" href="https://study.hoseop.dev/" target="_blank" rel="noopener noreferrer"><span>Flow Study 열기<small>로그인 후 이용할 수 있어요</small></span><span class="action-circle"><svg class="icon"><use href="#arrow-up-right"/></svg></span><span class="sr-only"> (새 탭)</span></a>
         </article>
       </div>
-      <noscript><p class="noscript-note">관측소는 기술·시장 정보를 관찰하는 개인 도구이며, Flow Study는 코드·영어·일본어를 공부하는 학습 사이트입니다. 두 프로젝트의 웹 공개를 준비하고 있습니다.</p></noscript>
+      <p class="noscript-note">개인 서비스는 본인 계정으로 로그인한 뒤 이용할 수 있어요.</p>
     </section>
 
     <section class="about-section wrap" id="about" aria-labelledby="about-heading">
@@ -104,10 +104,6 @@ const HOME_HTML = String.raw`<!doctype html>
 
   <footer class="footer wrap"><a class="footer-domain" href="#">hoseop.dev<span>↗</span></a><span class="footer-note">Made with curiosity. Kept growing.</span><div class="footer-right"><span class="local-time" aria-label="서울 현재 시각">SEOUL, KR <time id="seoul-time">UTC+9</time></span><a href="https://github.com/seopyi" target="_blank" rel="noopener noreferrer" aria-label="호섭의 GitHub (새 탭)"><svg class="icon"><use href="#github"/></svg></a><a href="#" aria-label="맨 위로" class="back-top">↑</a></div></footer>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-    <div class="dialog-top"><span class="eyebrow" id="dialog-category"></span><button type="button" class="dialog-close" aria-label="프로젝트 소개 닫기"><svg class="icon"><use href="#close"/></svg></button></div>
-    <h2 id="dialog-title"></h2><p id="dialog-description"></p><ul id="dialog-details"></ul><p class="dialog-status" id="dialog-status"></p><button class="button button-dark dialog-done" type="button">둘러보기로 돌아가기<svg class="icon"><use href="#arrow-right"/></svg></button>
-  </dialog>
 </body>
 </html>
 `;
@@ -131,58 +127,6 @@ dialog{border:1px solid #dce0d3;border-radius:16px;padding:30px;background:#fafb
 `;
 
 const APP_SCRIPT = String.raw`(() => {
-  const projects = {
-    observatory: {
-      category: '02 / OBSERVATION',
-      title: 'My Website · 개인 관측소',
-      description: '기술과 시장, 세상의 변화를 한곳에서 관찰하고 생각을 기록하는 개인 프로젝트입니다.',
-      details: ['기술 소식과 시장 정보를 모아 흐름 살펴보기', '관심 있는 행사와 현장 정보 정리하기', '가설을 세우고 모의매매 실험으로 검증하기'],
-      status: '현재 개인 환경에서 사용하고 있습니다. 공개 웹 주소는 준비 중입니다.'
-    },
-    study: {
-      category: '03 / LEARNING',
-      title: 'Flow Study · 학습실',
-      description: '실제 프로젝트의 코드 흐름을 따라가고, 영어와 일본어를 내 속도로 익히는 개인 학습 사이트입니다.',
-      details: ['회원가입·로그인·세션 확인의 실제 코드 흐름 공부', '영어·일본어 자료와 복습 메모 정리', '학습 목표를 관리하고 개념별로 화면에 필기하기'],
-      status: 'flow-study 저장소에서 별도로 관리하는 학습 사이트입니다. 이 홈에서 바로 들어갈 수 있는 웹 주소는 연결 준비 중입니다.'
-    }
-  };
-
-  const dialog = document.querySelector('#project-dialog');
-  const title = document.querySelector('#dialog-title');
-  const category = document.querySelector('#dialog-category');
-  const description = document.querySelector('#dialog-description');
-  const details = document.querySelector('#dialog-details');
-  const status = document.querySelector('#dialog-status');
-  let trigger;
-
-  document.querySelectorAll('[data-project]').forEach(button => {
-    button.addEventListener('click', () => {
-      const project = projects[button.dataset.project];
-      if (!project) return;
-      trigger = button;
-      title.textContent = project.title;
-      category.textContent = project.category;
-      description.textContent = project.description;
-      status.textContent = project.status;
-      details.replaceChildren(...project.details.map(text => {
-        const item = document.createElement('li');
-        item.textContent = text;
-        return item;
-      }));
-      dialog.showModal();
-    });
-  });
-
-  dialog.querySelectorAll('.dialog-close, .dialog-done').forEach(button => {
-    button.addEventListener('click', () => dialog.close());
-  });
-  dialog.addEventListener('click', event => {
-    const rect = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
-  });
-  dialog.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
-
   const clock = document.querySelector('#seoul-time');
   const formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   function updateClock() {
